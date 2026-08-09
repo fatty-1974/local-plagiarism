@@ -18,12 +18,15 @@ from engine.checker import Checker
 
 def command_index(
     directory: str,
+    db_path: str = "database/_data/index.db",
 ) -> None:
     """
     Индексирует папку.
     """
 
-    storage = Storage()
+    storage = Storage(
+        db_path=db_path
+    )
 
     try:
         from engine.indexer import Indexer
@@ -44,12 +47,16 @@ def command_index(
 # REBUILD
 # ==========================================================
 
-def command_rebuild() -> None:
+def command_rebuild(
+    db_path: str = "database/_data/index.db",
+) -> None:
     """
     Полностью перестраивает индекс.
     """
 
-    storage = Storage()
+    storage = Storage(
+        db_path=db_path
+    )
 
     try:
         from engine.indexer import Indexer
@@ -70,6 +77,7 @@ def command_rebuild() -> None:
 
 def command_check(
     file_path: str,
+    db_path: str = "database/_data/index.db",
 ) -> None:
     """
     Проверяет документ.
@@ -85,7 +93,9 @@ def command_check(
             f"Файл не найден: {input_path}"
         )
 
-    storage = Storage()
+    storage = Storage(
+        db_path=db_path
+    )
 
     try:
         checker = Checker(
@@ -182,6 +192,7 @@ def command_check(
 
 def command_report(
     file_path: str,
+    db_path: str = "database/_data/index.db",
 ) -> None:
     """
     Проверяет документ и создаёт HTML-отчёт.
@@ -197,7 +208,9 @@ def command_report(
             f"Файл не найден: {input_path}"
         )
 
-    storage = Storage()
+    storage = Storage(
+        db_path=db_path
+    )
 
     try:
 
@@ -316,6 +329,7 @@ def command_report(
 
 def command_debug(
     file_path: str,
+    db_path: str = "database/_data/index.db",
 ) -> None:
     """
     Подробная диагностика проверки документа.
@@ -345,7 +359,9 @@ def command_debug(
             f"Файл не найден: {input_path}"
         )
 
-    storage = Storage()
+    storage = Storage(
+        db_path=db_path
+    )
 
     try:
 
@@ -813,6 +829,15 @@ def build_parser() -> argparse.ArgumentParser:
         description="Local Anti-Plagiarism"
     )
 
+    parser.add_argument(
+        "--db-path",
+        default="database/_data/index.db",
+        help=(
+            "Путь к SQLite-базе индекса "
+            "(по умолчанию: database/_data/index.db)"
+        ),
+    )
+
     subparsers = (
         parser.add_subparsers(
             dest="command",
@@ -918,29 +943,35 @@ def main() -> None:
     if args.command == "index":
 
         command_index(
-            args.directory
+            args.directory,
+            db_path=args.db_path,
         )
 
     elif args.command == "rebuild":
 
-        command_rebuild()
+        command_rebuild(
+            db_path=args.db_path
+        )
 
     elif args.command == "check":
 
         command_check(
-            args.file
+            args.file,
+            db_path=args.db_path,
         )
 
     elif args.command == "report":
 
         command_report(
-            args.file
+            args.file,
+            db_path=args.db_path,
         )
 
     elif args.command == "debug":
 
         command_debug(
-            args.file
+            args.file,
+            db_path=args.db_path,
         )
 
 
