@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+>
+
+<title>
+    Антиплагиат — test.txt
+</title>
+
+<style>
+
+/* =========================================================
+   BASE
+   ========================================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+
+    font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Roboto,
+        Arial,
+        sans-serif;
+
+    background: #f1f3f6;
+
+    color: #1f2937;
+}
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+.header {
+    background:
+        linear-gradient(
+            135deg,
+            #1f2937,
+            #374151
+        );
+
+    color: white;
+
+    padding: 32px 40px;
+}
+
+.header-inner {
+    max-width: 1400px;
+
+    margin: 0 auto;
+}
+
+.header h1 {
+    margin: 0 0 8px 0;
+
+    font-size: 30px;
+
+    font-weight: 700;
+}
+
+.header-file {
+    opacity: 0.78;
+
+    font-size: 14px;
+}
+
+/* =========================================================
+   MAIN
+   ========================================================= */
+
+.container {
+    width: calc(100% - 40px);
+
+    max-width: 1400px;
+
+    margin: 25px auto 50px;
+}
+
+/* =========================================================
+   CARDS
+   ========================================================= */
+
+.card {
+    background: white;
+
+    border-radius: 12px;
+
+    box-shadow:
+        0 2px 10px
+        rgba(0, 0, 0, 0.06);
+
+    border:
+        1px solid #e5e7eb;
+}
+
+.card-header {
+    padding: 20px 24px;
+
+    border-bottom:
+        1px solid #e5e7eb;
+}
+
+.card-header h2 {
+    margin: 0;
+
+    font-size: 19px;
+}
+
+.card-body {
+    padding: 24px;
+}
+
+/* =========================================================
+   STATISTICS
+   ========================================================= */
+
+.statistics {
+    display: grid;
+
+    grid-template-columns:
+        repeat(
+            4,
+            minmax(0, 1fr)
+        );
+
+    gap: 15px;
+
+    margin-bottom: 20px;
+}
+
+.stat-card {
+    background: white;
+
+    border:
+        1px solid #e5e7eb;
+
+    border-radius: 12px;
+
+    padding: 22px;
+
+    box-shadow:
+        0 2px 10px
+        rgba(0, 0, 0, 0.05);
+}
+
+.stat-title {
+    color: #6b7280;
+
+    font-size: 13px;
+
+    margin-bottom: 10px;
+}
+
+.stat-value {
+    font-size: 30px;
+
+    font-weight: 700;
+}
+
+.stat-description {
+    margin-top: 7px;
+
+    color: #9ca3af;
+
+    font-size: 12px;
+}
+
+/* =========================================================
+   ORIGINALITY
+   ========================================================= */
+
+.originality-card {
+    display: grid;
+
+    grid-template-columns:
+        220px 1fr;
+
+    gap: 30px;
+
+    align-items: center;
+
+    margin-bottom: 20px;
+}
+
+.score {
+    text-align: center;
+}
+
+.score-circle {
+    width: 150px;
+
+    height: 150px;
+
+    margin: 0 auto;
+
+    border-radius: 50%;
+
+    border:
+        10px solid #e5e7eb;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    background: white;
+}
+
+.score-value {
+    font-size: 34px;
+
+    font-weight: 800;
+}
+
+.score-label {
+    color: #6b7280;
+
+    font-size: 13px;
+
+    margin-top: 2px;
+}
+
+.progress-wrapper {
+    margin-top: 18px;
+}
+
+.progress-labels {
+    display: flex;
+
+    justify-content: space-between;
+
+    margin-bottom: 8px;
+
+    font-size: 13px;
+}
+
+.progress {
+    width: 100%;
+
+    height: 14px;
+
+    background: #e5e7eb;
+
+    border-radius: 20px;
+
+    overflow: hidden;
+}
+
+.progress-originality {
+    height: 100%;
+
+    background: #4caf50;
+
+    float: left;
+}
+
+.progress-plagiarism {
+    height: 100%;
+
+    background: #ef5350;
+
+    float: left;
+}
+
+/* =========================================================
+   SOURCES
+   ========================================================= */
+
+.source-table {
+    width: 100%;
+
+    border-collapse: collapse;
+}
+
+.source-table th {
+    text-align: left;
+
+    padding: 12px;
+
+    background: #f9fafb;
+
+    border-bottom:
+        1px solid #e5e7eb;
+
+    color: #6b7280;
+
+    font-size: 12px;
+
+    text-transform: uppercase;
+}
+
+.source-table td {
+    padding: 13px 12px;
+
+    border-bottom:
+        1px solid #f0f0f0;
+
+    vertical-align: middle;
+}
+
+.source-table tr:last-child td {
+    border-bottom: none;
+}
+
+.source-color {
+    display: inline-block;
+
+    width: 13px;
+
+    height: 13px;
+
+    border-radius: 3px;
+
+    margin-right: 8px;
+
+    vertical-align: -1px;
+}
+
+.source-name {
+    font-weight: 600;
+}
+
+.source-path {
+    color: #9ca3af;
+
+    font-size: 12px;
+
+    margin-top: 3px;
+
+    word-break: break-all;
+}
+
+.source-percent {
+    font-weight: 700;
+
+    white-space: nowrap;
+}
+
+.source-bar {
+    width: 150px;
+
+    max-width: 100%;
+
+    height: 7px;
+
+    background: #e5e7eb;
+
+    border-radius: 10px;
+
+    overflow: hidden;
+}
+
+.source-bar-fill {
+    height: 100%;
+}
+
+/* =========================================================
+   LEGEND
+   ========================================================= */
+
+.legend {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    margin-bottom: 20px;
+}
+
+.legend-item {
+    display: flex;
+
+    align-items: center;
+
+    padding:
+        7px
+        10px;
+
+    background: #f9fafb;
+
+    border:
+        1px solid #e5e7eb;
+
+    border-radius: 7px;
+
+    font-size: 12px;
+}
+
+.legend-color {
+    width: 12px;
+
+    height: 12px;
+
+    border-radius: 3px;
+
+    margin-right: 7px;
+}
+
+/* =========================================================
+   TEXT
+   ========================================================= */
+
+.document-text {
+    padding: 28px;
+
+    font-size: 17px;
+
+    line-height: 1.9;
+
+    color: #252525;
+
+    white-space: normal;
+
+    word-wrap: break-word;
+}
+
+.match {
+    padding:
+        2px
+        4px;
+
+    border-radius: 4px;
+
+    cursor: help;
+
+    transition:
+        filter 0.15s,
+        box-shadow 0.15s;
+}
+
+.match:hover {
+    filter: brightness(0.94);
+
+    box-shadow:
+        0 0 0 2px
+        rgba(0, 0, 0, 0.12);
+}
+
+/* =========================================================
+   EMPTY
+   ========================================================= */
+
+.empty {
+    padding: 35px;
+
+    text-align: center;
+
+    color: #6b7280;
+}
+
+.empty-icon {
+    font-size: 35px;
+
+    margin-bottom: 10px;
+}
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+.footer {
+    text-align: center;
+
+    color: #9ca3af;
+
+    font-size: 12px;
+
+    padding: 25px;
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 1000px) {
+
+    .statistics {
+        grid-template-columns:
+            repeat(
+                2,
+                minmax(0, 1fr)
+            );
+    }
+
+    .originality-card {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 650px) {
+
+    .header {
+        padding: 25px 20px;
+    }
+
+    .container {
+        width: calc(100% - 20px);
+
+        margin-top: 10px;
+    }
+
+    .statistics {
+        grid-template-columns: 1fr;
+    }
+
+    .card-body {
+        padding: 15px;
+    }
+
+    .document-text {
+        padding: 15px;
+
+        font-size: 15px;
+    }
+
+    .source-table {
+        font-size: 13px;
+    }
+
+    .source-table th:nth-child(3),
+    .source-table td:nth-child(3) {
+        display: none;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- ======================================================
+     HEADER
+     ====================================================== -->
+
+<header class="header">
+
+    <div class="header-inner">
+
+        <h1>
+            Проверка на заимствования
+        </h1>
+
+        <div class="header-file">
+            test.txt
+        </div>
+
+    </div>
+
+</header>
+
+
+<!-- ======================================================
+     MAIN
+     ====================================================== -->
+
+<main class="container">
+
+
+    <!-- ==================================================
+         STATISTICS
+         ================================================== -->
+
+    <section class="statistics">
+
+
+        <div class="stat-card">
+
+            <div class="stat-title">
+                Оригинальность
+            </div>
+
+            <div class="stat-value">
+                0.00%
+            </div>
+
+            <div class="stat-description">
+                Доля текста без найденных совпадений
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-title">
+                Заимствования
+            </div>
+
+            <div class="stat-value">
+                100.00%
+            </div>
+
+            <div class="stat-description">
+                Доля текста с найденными совпадениями
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-title">
+                Всего слов
+            </div>
+
+            <div class="stat-value">
+                49
+            </div>
+
+            <div class="stat-description">
+                Слов в проверяемом документе
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-title">
+                Источников
+            </div>
+
+            <div class="stat-value">
+                3
+            </div>
+
+            <div class="stat-description">
+                Найдено в локальной базе
+            </div>
+
+        </div>
+
+
+    </section>
+
+
+    <!-- ==================================================
+         ORIGINALITY
+         ================================================== -->
+
+    <section class="card originality-card">
+
+        <div class="score">
+
+            <div class="score-circle">
+
+                <div class="score-value">
+                    0.0%
+                </div>
+
+                <div class="score-label">
+                    оригинальность
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="card-body">
+
+            <h2 style="margin-top: 0;">
+                Соотношение оригинального
+                текста и найденных совпадений
+            </h2>
+
+            <p style="color: #6b7280;">
+
+                Проверено:
+                <strong>
+                    49
+                </strong>
+                слов.
+
+                Найдено совпадений:
+                <strong>
+                    49
+                </strong>
+                слов.
+
+            </p>
+
+
+            <div class="progress-wrapper">
+
+                <div class="progress-labels">
+
+                    <span>
+                        Оригинальность
+                        0.00%
+                    </span>
+
+                    <span>
+                        Заимствования
+                        100.00%
+                    </span>
+
+                </div>
+
+
+                <div class="progress">
+
+                    <div
+                        class="progress-originality"
+                        style="width: 0.0%"
+                    ></div>
+
+                    <div
+                        class="progress-plagiarism"
+                        style="width: 100.0%"
+                    ></div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==================================================
+         SOURCES
+         ================================================== -->
+
+    <section class="card">
+
+        <div class="card-header">
+
+            <h2>
+                Найденные источники
+            </h2>
+
+        </div>
+
+
+        <div class="card-body">
+
+            
+        <div class="legend">
+
+            
+                <div class="legend-item">
+
+                    <span
+                        class="legend-color"
+                        style="
+                            background:
+                            #ffd6d6;
+                        "
+                    ></span>
+
+                    1.
+                    test.txt
+
+                </div>
+                
+                <div class="legend-item">
+
+                    <span
+                        class="legend-color"
+                        style="
+                            background:
+                            #ffe5b4;
+                        "
+                    ></span>
+
+                    2.
+                    source.txt
+
+                </div>
+                
+                <div class="legend-item">
+
+                    <span
+                        class="legend-color"
+                        style="
+                            background:
+                            #fff3b0;
+                        "
+                    ></span>
+
+                    3.
+                    source.txt
+
+                </div>
+                
+
+        </div>
+        
+
+            
+        <table class="source-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>
+                        Источник
+                    </th>
+
+                    <th>
+                        Совпадение
+                    </th>
+
+                    <th>
+                        Доля
+                    </th>
+
+                    <th>
+                        Слов
+                    </th>
+
+                    <th>
+                        Фрагментов
+                    </th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                
+                <tr>
+
+                    <td>
+
+                        <span
+                            class="source-color"
+                            style="
+                                background:
+                                #ffd6d6;
+                                border:
+                                1px solid
+                                #e57373;
+                            "
+                        ></span>
+
+                        <span class="source-name">
+                            test.txt
+                        </span>
+
+                        <div class="source-path">
+                            C:\LocalPlagiarism\docs\test.txt
+                        </div>
+
+                    </td>
+
+
+                    <td>
+
+                        <span class="source-percent">
+                            100.00%
+                        </span>
+
+                    </td>
+
+
+                    <td>
+
+                        <div class="source-bar">
+
+                            <div
+                                class="source-bar-fill"
+                                style="
+                                    width:
+                                    100.00%;
+
+                                    background:
+                                    #e57373;
+                                "
+                            ></div>
+
+                        </div>
+
+                    </td>
+
+
+                    <td>
+                        49
+                    </td>
+
+
+                    <td>
+                        1
+                    </td>
+
+                </tr>
+                
+                <tr>
+
+                    <td>
+
+                        <span
+                            class="source-color"
+                            style="
+                                background:
+                                #ffe5b4;
+                                border:
+                                1px solid
+                                #f0a04b;
+                            "
+                        ></span>
+
+                        <span class="source-name">
+                            source.txt
+                        </span>
+
+                        <div class="source-path">
+                            C:\LocalPlagiarism\collection\source.txt
+                        </div>
+
+                    </td>
+
+
+                    <td>
+
+                        <span class="source-percent">
+                            46.94%
+                        </span>
+
+                    </td>
+
+
+                    <td>
+
+                        <div class="source-bar">
+
+                            <div
+                                class="source-bar-fill"
+                                style="
+                                    width:
+                                    46.94%;
+
+                                    background:
+                                    #f0a04b;
+                                "
+                            ></div>
+
+                        </div>
+
+                    </td>
+
+
+                    <td>
+                        23
+                    </td>
+
+
+                    <td>
+                        1
+                    </td>
+
+                </tr>
+                
+                <tr>
+
+                    <td>
+
+                        <span
+                            class="source-color"
+                            style="
+                                background:
+                                #fff3b0;
+                                border:
+                                1px solid
+                                #d6b400;
+                            "
+                        ></span>
+
+                        <span class="source-name">
+                            source.txt
+                        </span>
+
+                        <div class="source-path">
+                            C:\LocalPlagiarism\docs\source.txt
+                        </div>
+
+                    </td>
+
+
+                    <td>
+
+                        <span class="source-percent">
+                            46.94%
+                        </span>
+
+                    </td>
+
+
+                    <td>
+
+                        <div class="source-bar">
+
+                            <div
+                                class="source-bar-fill"
+                                style="
+                                    width:
+                                    46.94%;
+
+                                    background:
+                                    #d6b400;
+                                "
+                            ></div>
+
+                        </div>
+
+                    </td>
+
+
+                    <td>
+                        23
+                    </td>
+
+
+                    <td>
+                        1
+                    </td>
+
+                </tr>
+                
+
+            </tbody>
+
+        </table>
+        
+
+        </div>
+
+    </section>
+
+
+    <!-- ==================================================
+         DOCUMENT
+         ================================================== -->
+
+    <section
+        class="card"
+        style="margin-top: 20px;"
+    >
+
+        <div class="card-header">
+
+            <h2>
+                Текст документа
+            </h2>
+
+        </div>
+
+
+        <div class="document-text">
+
+            <span class="match" style="background: #ffd6d6; border-bottom: 2px solid #e57373;" title="Источник: test.txt &#10;Совпадение: 100.00% &#10;Путь: C:\LocalPlagiarism\docs\test.txt">современная</span> <span class="match" style="background: #ffd6d6; border-bottom: 2px solid #e57373;" title="Источник: test.txt &#10;Совпадение: 100.00% &#10;Путь: C:\LocalPlagiarism\docs\test.txt">система</span> <span class="match" style="background: #ffd6d6; border-bottom: 2px solid #e57373;" title="Источник: test.txt &#10;Совпадение: 100.00% &#10;Путь: C:\LocalPlagiarism\docs\test.txt">образования</span> <span class="match" style="background: #ffd6d6; border-bottom: 2px solid #e57373;" title="Источник: test.txt &#10;Совпадение: 100.00% &#10;Путь: C:\LocalPlagiarism\docs\test.txt">использует</span> <span class="match" style="background: #ffd6d6; border-bottom: 2px solid #e57373;" title="Источник: test.txt &#10;Совпадение: 100.00% &#10;Путь: C:\LocalPlagiarism\docs\test.txt">цифровые</span> <span class="match" style="background: #ffd6d6; border-bottom: 2px solid #e57373;" title="Источник: test.txt &#10;Совпадение: 100.00% &#10;Путь: C:\LocalPlagiarism\docs\test.txt">технологии</span> <span class="match" style="background: #ffd6d6; border-bottom: 2px solid #e57373;" title="Источник: test.txt &#10;Совпадение: 100.00% &#10;Путь: C:\LocalPlagiarism\docs\test.txt">для</span> <span class="match" style="background: #ffd6d6; border-bottom: 2px solid #e57373;" title="Источник: test.txt &#10;Совпадение: 100.00% &#10;Путь: C:\LocalPlagiarism\docs\test.txt">повышения</span> <span class="match" style="background: #ffd6d6; border-bottom: 2px solid #e57373;" title="Источник: test.txt &#10;Совпадение: 100.00% &#10;Путь: C:\LocalPlagiarism\docs\test.txt">качества</span> <span class="match" style="background: #ffd6d6; border-bottom: 2px solid #e57373;" title="Источник: test.txt &#10;Совпадение: 100.00% &#10;Путь: C:\LocalPlagiarism\docs\test.txt">обучения</span> <span class="match" style="background: #ffd6d6; border-bottom: 2px solid #e57373;" title="Источник: test.txt &#10;Совпадение: 100.00% &#10;Путь: C:\LocalPlagiarism\docs\test.txt">электронные</span> <span class="match" style="background: #ffd6d6; border-bottom: 2px solid #e57373;" title="Источник: test.txt &#10;Совпадение: 100.00% &#10;Путь: C:\LocalPlagiarism\docs\test.txt">образовательные</span> <span class="match" style="background: #ffd6d6; border-bottom: 2px solid #e57373;" title="Источник: test.txt &#10;Совпадение: 100.00% &#10;Путь: C:\LocalPlagiarism\docs\test.txt">ресурсы</span> <span class="match" style="background: #ffd6d6; border-bottom: 2px solid #e57373;" title="Источник: test.txt &#10;Совпадение: 100.00% &#10;Путь: C:\LocalPlagiarism\docs\test.txt">позволяют</span> <span class="match" style="background: #ffd6d6; border-bottom: 2px solid #e57373;" title="Источник: test.txt &#10;Совпадение: 100.00% &#10;Путь: C:\LocalPlagiarism\docs\test.txt">студентам</span> <span class="match" style="background: #ffd6d6; border-bottom: 2px solid #e57373;" title="Источник: test.txt &#10;Совпадение: 100.00% &#10;Путь: C:\LocalPlagiarism\docs\test.txt">получать</span> <span class="match" style="background: #ffd6d6; border-bottom: 2px solid #e57373;" title="Источник: test.txt &#10;Совпадение: 100.00% &#10;Путь: C:\LocalPlagiarism\docs\test.txt">доступ</span> <span class="match" style="background: #ffd6d6; border-bottom: 2px solid #e57373;" title="Источник: test.txt &#10;Совпадение: 100.00% &#10;Путь: C:\LocalPlagiarism\docs\test.txt">к</span> <span class="match" style="background: #ffd6d6; border-bottom: 2px solid #e57373;" title="Источник: test.txt &#10;Совпадение: 100.00% &#10;Путь: C:\LocalPlagiarism\docs\test.txt">учебным</span> <span class="match" style="background: #ffd6d6; border-bottom: 2px solid #e57373;" title="Источник: test.txt &#10;Совпадение: 100.00% &#10;Путь: C:\LocalPlagiarism\docs\test.txt">материалам</span> <span class="match" style="background: #ffd6d6; border-bottom: 2px solid #e57373;" title="Источник: test.txt &#10;Совпадение: 100.00% &#10;Путь: C:\LocalPlagiarism\docs\test.txt">в</span> <span class="match" style="background: #ffd6d6; border-bottom: 2px solid #e57373;" title="Источник: test.txt &#10;Совпадение: 100.00% &#10;Путь: C:\LocalPlagiarism\docs\test.txt">любое</span> <span class="match" style="background: #ffd6d6; border-bottom: 2px solid #e57373;" title="Источник: test.txt &#10;Совпадение: 100.00% &#10;Путь: C:\LocalPlagiarism\docs\test.txt">время</span> <span class="match" style="background: #ffd6d6; border-bottom: 2px solid #e57373;" title="Источник: test.txt &#10;Совпадение: 100.00% &#10;Путь: C:\LocalPlagiarism\docs\test.txt">в</span> <span class="match" style="background: #ffd6d6; border-bottom: 2px solid #e57373;" title="Источник: test.txt &#10;Совпадение: 100.00% &#10;Путь: C:\LocalPlagiarism\docs\test.txt">современном</span> <span class="match" style="background: #ffd6d6; border-bottom: 2px solid #e57373;" title="Источник: test.txt &#10;Совпадение: 100.00% &#10;Путь: C:\LocalPlagiarism\docs\test.txt">университете</span> <span class="match" style="background: #ffd6d6; border-bottom: 2px solid #e57373;" title="Источник: test.txt &#10;Совпадение: 100.00% &#10;Путь: C:\LocalPlagiarism\docs\test.txt">большое</span> <span class="match" style="background: #ffd6d6; border-bottom: 2px solid #e57373;" title="Источник: test.txt &#10;Совпадение: 100.00% &#10;Путь: C:\LocalPlagiarism\docs\test.txt">значение</span> <span class="match" style="background: #ffd6d6; border-bottom: 2px solid #e57373;" title="Источник: test.txt &#10;Совпадение: 100.00% &#10;Путь: C:\LocalPlagiarism\docs\test.txt">имеет</span> <span class="match" style="background: #ffd6d6; border-bottom: 2px solid #e57373;" title="Источник: test.txt &#10;Совпадение: 100.00% &#10;Путь: C:\LocalPlagiarism\docs\test.txt">самостоятельная</span> <span class="match" style="background: #ffd6d6; border-bottom: 2px solid #e57373;" title="Источник: test.txt &#10;Совпадение: 100.00% &#10;Путь: C:\LocalPlagiarism\docs\test.txt">работа</span> <span class="match" style="background: #ffd6d6; border-bottom: 2px solid #e57373;" title="Источник: test.txt &#10;Совпадение: 100.00% &#10;Путь: C:\LocalPlagiarism\docs\test.txt">студентов</span> <span class="match" style="background: #ffd6d6; border-bottom: 2px solid #e57373;" title="Источник: test.txt &#10;Совпадение: 100.00% &#10;Путь: C:\LocalPlagiarism\docs\test.txt">преподаватель</span> <span class="match" style="background: #ffd6d6; border-bottom: 2px solid #e57373;" title="Источник: test.txt &#10;Совпадение: 100.00% &#10;Путь: C:\LocalPlagiarism\docs\test.txt">организует</span> <span class="match" style="background: #ffd6d6; border-bottom: 2px solid #e57373;" title="Источник: test.txt &#10;Совпадение: 100.00% &#10;Путь: C:\LocalPlagiarism\docs\test.txt">учебный</span> <span class="match" style="background: #ffd6d6; border-bottom: 2px solid #e57373;" title="Источник: test.txt &#10;Совпадение: 100.00% &#10;Путь: C:\LocalPlagiarism\docs\test.txt">процесс</span> <span class="match" style="background: #ffd6d6; border-bottom: 2px solid #e57373;" title="Источник: test.txt &#10;Совпадение: 100.00% &#10;Путь: C:\LocalPlagiarism\docs\test.txt">таким</span> <span class="match" style="background: #ffd6d6; border-bottom: 2px solid #e57373;" title="Источник: test.txt &#10;Совпадение: 100.00% &#10;Путь: C:\LocalPlagiarism\docs\test.txt">образом</span> <span class="match" style="background: #ffd6d6; border-bottom: 2px solid #e57373;" title="Источник: test.txt &#10;Совпадение: 100.00% &#10;Путь: C:\LocalPlagiarism\docs\test.txt">чтобы</span> <span class="match" style="background: #ffd6d6; border-bottom: 2px solid #e57373;" title="Источник: test.txt &#10;Совпадение: 100.00% &#10;Путь: C:\LocalPlagiarism\docs\test.txt">учащиеся</span> <span class="match" style="background: #ffd6d6; border-bottom: 2px solid #e57373;" title="Источник: test.txt &#10;Совпадение: 100.00% &#10;Путь: C:\LocalPlagiarism\docs\test.txt">могли</span> <span class="match" style="background: #ffd6d6; border-bottom: 2px solid #e57373;" title="Источник: test.txt &#10;Совпадение: 100.00% &#10;Путь: C:\LocalPlagiarism\docs\test.txt">самостоятельно</span> <span class="match" style="background: #ffd6d6; border-bottom: 2px solid #e57373;" title="Источник: test.txt &#10;Совпадение: 100.00% &#10;Путь: C:\LocalPlagiarism\docs\test.txt">находить</span> <span class="match" style="background: #ffd6d6; border-bottom: 2px solid #e57373;" title="Источник: test.txt &#10;Совпадение: 100.00% &#10;Путь: C:\LocalPlagiarism\docs\test.txt">необходимую</span> <span class="match" style="background: #ffd6d6; border-bottom: 2px solid #e57373;" title="Источник: test.txt &#10;Совпадение: 100.00% &#10;Путь: C:\LocalPlagiarism\docs\test.txt">информацию</span> <span class="match" style="background: #ffd6d6; border-bottom: 2px solid #e57373;" title="Источник: test.txt &#10;Совпадение: 100.00% &#10;Путь: C:\LocalPlagiarism\docs\test.txt">и</span> <span class="match" style="background: #ffd6d6; border-bottom: 2px solid #e57373;" title="Источник: test.txt &#10;Совпадение: 100.00% &#10;Путь: C:\LocalPlagiarism\docs\test.txt">использовать</span> <span class="match" style="background: #ffd6d6; border-bottom: 2px solid #e57373;" title="Источник: test.txt &#10;Совпадение: 100.00% &#10;Путь: C:\LocalPlagiarism\docs\test.txt">различные</span> <span class="match" style="background: #ffd6d6; border-bottom: 2px solid #e57373;" title="Источник: test.txt &#10;Совпадение: 100.00% &#10;Путь: C:\LocalPlagiarism\docs\test.txt">источники</span>
+
+        </div>
+
+    </section>
+
+
+</main>
+
+
+<footer class="footer">
+
+    Local Anti-Plagiarism ·
+    локальная проверка без Интернета
+
+</footer>
+
+
+</body>
+
+</html>
