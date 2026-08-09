@@ -419,6 +419,31 @@ class Storage:
 
     # ------------------------------------------------------
 
+    def reset_document_checksum(
+        self,
+        document_id: int,
+    ) -> None:
+        """
+        Сбрасывает checksum документа,
+        чтобы следующая индексация создала
+        оба поисковых индекса заново.
+        """
+
+        self.conn.execute(
+            """
+            UPDATE documents
+            SET checksum = ''
+            WHERE id = ?
+            """,
+            (
+                document_id,
+            ),
+        )
+
+        self.conn.commit()
+
+    # ------------------------------------------------------
+
     def get_all_documents(
         self,
     ) -> list[tuple]:
@@ -584,6 +609,32 @@ class Storage:
 
         return int(row[0])
 
+
+    # ------------------------------------------------------
+
+    def get_document_shingle_count(
+        self,
+        document_id: int,
+    ) -> int:
+        """
+        Количество точных шинглов документа.
+        """
+
+        row = self.conn.execute(
+            """
+            SELECT COUNT(*)
+            FROM shingles
+            WHERE document_id = ?
+            """,
+            (
+                document_id,
+            ),
+        ).fetchone()
+
+        return int(
+            row[0]
+        )
+
     # ======================================================
     # LEMMA SHINGLES
     # ======================================================
@@ -745,6 +796,32 @@ class Storage:
         ).fetchone()
 
         return int(row[0])
+
+
+    # ------------------------------------------------------
+
+    def get_document_lemma_shingle_count(
+        self,
+        document_id: int,
+    ) -> int:
+        """
+        Количество лемматических шинглов документа.
+        """
+
+        row = self.conn.execute(
+            """
+            SELECT COUNT(*)
+            FROM lemma_shingles
+            WHERE document_id = ?
+            """,
+            (
+                document_id,
+            ),
+        ).fetchone()
+
+        return int(
+            row[0]
+        )
 
     # ======================================================
     # ПОЛНОЕ УДАЛЕНИЕ ИНДЕКСОВ ДОКУМЕНТА

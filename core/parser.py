@@ -6,8 +6,15 @@ import fitz
 from docx import Document
 
 
-SUPPORTED_EXTENSIONS = {
+TEXT_EXTENSIONS = {
     ".txt",
+    ".text",
+    ".md",
+    ".csv",
+    ".log",
+}
+
+SUPPORTED_EXTENSIONS = TEXT_EXTENSIONS | {
     ".docx",
     ".pdf",
 }
@@ -34,7 +41,7 @@ class TextParser:
 
         extension = file_path.suffix.lower()
 
-        if extension == ".txt":
+        if extension in TEXT_EXTENSIONS:
             return TextParser._read_txt(file_path)
 
         if extension == ".docx":

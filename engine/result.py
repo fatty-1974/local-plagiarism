@@ -71,17 +71,18 @@ class SourceResult:
     @property
     def exact_words(self) -> int:
         """
-        Количество слов в точных совпадениях.
+        Количество уникальных слов в точных совпадениях.
+
+        Если exact- и lemma-фрагменты пересекаются,
+        exact имеет приоритет.
         """
 
-        return sum(
-            fragment.words
-            for fragment in self.fragments
-            if fragment.match_type
-            in (
-                MatchType.EXACT.value,
-                MatchType.EXACT,
-            )
+        exact_ranges = self._document_ranges(
+            MatchType.EXACT.value
+        )
+
+        return self._count_merged_ranges(
+            exact_ranges
         )
 
     # ==================================================
@@ -91,19 +92,166 @@ class SourceResult:
     @property
     def lemma_words(self) -> int:
         """
-        Количество слов в лемматических совпадениях.
+        Количество уникальных слов в лемматических
+        совпадениях без слов, уже покрытых exact.
         """
 
-        return sum(
-            fragment.words
-            for fragment in self.fragments
-            if fragment.match_type
-            in (
-                MatchType.LEMMA.value,
-                MatchType.LEMMA,
+        exact_positions = self._covered_positions(
+            self._document_ranges(
+                MatchType.EXACT.value
             )
         )
 
+        lemma_positions = self._covered_positions(
+            self._document_ranges(
+                MatchType.LEMMA.value
+            )
+        )
+
+        return len(
+            lemma_positions
+            - exact_positions
+        )
+
+    # ==================================================
+    # ДИАПАЗОНЫ СОВПАДЕНИЙ
+    # ==================================================
+
+    def _document_ranges(
+        self,
+        match_type: str | None = None,
+    ) -> list[tuple[int, int]]:
+        """
+        Возвращает полуоткрытые диапазоны слов
+        проверяемого документа: [start, end).
+        """
+
+        ranges: list[
+            tuple[int, int]
+        ] = []
+
+        for fragment in self.fragments:
+
+            fragment_type = (
+                fragment.match_type.value
+                if isinstance(
+                    fragment.match_type,
+                    MatchType,
+                )
+                else str(
+                    fragment.match_type
+                )
+            )
+
+            if (
+                match_type is not None
+                and fragment_type != match_type
+            ):
+                continue
+
+            start = max(
+                0,
+                int(
+                    fragment.document_start
+                ),
+            )
+
+            end = (
+                int(
+                    fragment.document_end
+                )
+                + 1
+            )
+
+            if end <= start:
+                continue
+
+            ranges.append(
+                (
+                    start,
+                    end,
+                )
+            )
+
+        return ranges
+
+    @staticmethod
+    def _covered_positions(
+        ranges: list[tuple[int, int]],
+    ) -> set[int]:
+        """
+        Возвращает множество позиций слов,
+        покрытых диапазонами.
+        """
+
+        positions: set[int] = set()
+
+        for start, end in ranges:
+            positions.update(
+                range(
+                    start,
+                    end,
+                )
+            )
+
+        return positions
+
+    @staticmethod
+    def _count_merged_ranges(
+        ranges: list[tuple[int, int]],
+    ) -> int:
+        """
+        Считает количество уникальных позиций
+        в наборе потенциально пересекающихся
+        полуоткрытых диапазонов.
+        """
+
+        if not ranges:
+            return 0
+
+        ranges = sorted(
+            ranges,
+            key=lambda item: (
+                item[0],
+                item[1],
+            ),
+        )
+
+        merged: list[
+            tuple[int, int]
+        ] = [
+            ranges[0]
+        ]
+
+        for start, end in ranges[1:]:
+
+            old_start, old_end = (
+                merged[-1]
+            )
+
+            if start <= old_end:
+
+                merged[-1] = (
+                    old_start,
+                    max(
+                        old_end,
+                        end,
+                    ),
+                )
+
+            else:
+
+                merged.append(
+                    (
+                        start,
+                        end,
+                    )
+                )
+
+        return sum(
+            end - start
+            for start, end in merged
+        )
 
 @dataclass
 class CheckResult:

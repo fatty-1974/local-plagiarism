@@ -5,7 +5,7 @@ from pathlib import Path
 
 from core.lemmatizer import Lemmatizer
 from core.normalize import TextNormalizer
-from core.parser import TextParser
+from core.parser import SUPPORTED_EXTENSIONS, TextParser
 from core.shingles import ShingleGenerator
 from database.storage import Storage
 
@@ -447,16 +447,9 @@ class Indexer:
                 # как изменённый и создаст оба индекса.
                 # ------------------------------------------
 
-                self.storage.conn.execute(
-                    """
-                    UPDATE documents
-                    SET checksum = ''
-                    WHERE id = ?
-                    """,
-                    (document_id,),
+                self.storage.reset_document_checksum(
+                    document_id
                 )
-
-                self.storage.conn.commit()
 
                 # ------------------------------------------
                 # Строим индексы заново
@@ -490,14 +483,6 @@ class Indexer:
         Ищет поддерживаемые текстовые файлы.
         """
 
-        extensions = {
-            ".txt",
-            ".text",
-            ".md",
-            ".csv",
-            ".log",
-        }
-
         files: list[Path] = []
 
         for path in directory.rglob("*"):
@@ -510,7 +495,7 @@ class Indexer:
             ):
                 continue
 
-            if path.suffix.lower() not in extensions:
+            if path.suffix.lower() not in SUPPORTED_EXTENSIONS:
                 continue
 
             files.append(path)
@@ -614,17 +599,8 @@ class Indexer:
         Количество точных шинглов документа.
         """
 
-        row = self.storage.conn.execute(
-            """
-            SELECT COUNT(*)
-            FROM shingles
-            WHERE document_id = ?
-            """,
-            (document_id,),
-        ).fetchone()
-
-        return int(
-            row[0]
+        return self.storage.get_document_shingle_count(
+            document_id
         )
 
     # ======================================================
@@ -640,15 +616,6 @@ class Indexer:
         документа.
         """
 
-        row = self.storage.conn.execute(
-            """
-            SELECT COUNT(*)
-            FROM lemma_shingles
-            WHERE document_id = ?
-            """,
-            (document_id,),
-        ).fetchone()
-
-        return int(
-            row[0]
+        return self.storage.get_document_lemma_shingle_count(
+            document_id
         )
